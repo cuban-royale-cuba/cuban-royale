@@ -68,7 +68,7 @@ async function main() {
   check('GET /health ok', health.ok === true);
 
   // Crear sala Escuadra + unirse con código
-  const created = await post('/api/rooms', { name: 'Rolexis', mode: 'squad', map: 'malecon' });
+  const created = await post('/api/rooms', { name: 'Jugador1', mode: 'squad', map: 'malecon' });
   check('POST /api/rooms crea sala (201)', created.status === 201);
   check('código de 6 caracteres legibles', /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(created.data.code || ''));
   check('anfitrión con token y wsPath', created.data.host === true && !!created.data.token && !!created.data.wsPath);
