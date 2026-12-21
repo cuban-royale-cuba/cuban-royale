@@ -102,7 +102,7 @@ const BASE = 'https://cuban-royale-rooms.<subdominio>.workers.dev';
 const res = await fetch(BASE + '/api/rooms', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ name: 'Rolexis', mode: 'squad', map: 'malecon' }),
+  body: JSON.stringify({ name: 'Jugador1', mode: 'squad', map: 'malecon' }),
 });
 const room = await res.json();
 console.log('Pasa este código:', room.code);
