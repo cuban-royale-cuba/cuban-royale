@@ -106,7 +106,7 @@ async function main() {
     await b.connect();
     console.log('OK  dos clientes conectados por WebSocket');
 
-    a.send({ type: 'create_room', name: 'Rolexis', mode: 'squad', map: 'malecon' });
+    a.send({ type: 'create_room', name: 'Jugador1', mode: 'squad', map: 'malecon' });
     const created = await a.waitFor('room_created');
     assert(/^[A-Z2-9]{6}$/.test(created.code), 'código de 6 caracteres legibles');
     assert.strictEqual(created.host, true);
