@@ -90,7 +90,7 @@ try {
   check('paquetes con precios USDT del juego', pkgs.data.packages?.length === 6 &&
     pkgs.data.packages[1].priceUsdt === '2.99' && pkgs.data.packages[1].totalCrowns === 340);
 
-  const acc = await call(BASE, 'POST', '/api/accounts', { name: 'Rolexis' });
+  const acc = await call(BASE, 'POST', '/api/accounts', { name: 'Jugador1' });
   check('cuenta creada con ID CR-XXXXXX y token', acc.status === 201 &&
     /^CR-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(acc.data.playerId) && !!acc.data.token);
   check('saldo inicial 0', acc.data.crowns === 0);
