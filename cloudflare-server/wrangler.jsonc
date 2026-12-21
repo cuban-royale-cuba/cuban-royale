@@ -1,0 +1,48 @@
+{
+  // CUBAN ROYALE — salas + recargas USDT (Cloudflare Workers + Durable Objects)
+  // Plan gratis, sin tarjeta. Despliegue: npx wrangler deploy
+  // Dirección de cobro USDT BEP20: NO va aquí inventada. Se pone como
+  // variable del Worker al desplegar, por ejemplo:
+  //   npx wrangler deploy --var USDT_BEP20_ADDRESS:0xTU_DIRECCION_REAL
+  // o en el panel de Cloudflare (Worker > Settings > Variables).
+  // Opcionales: BSC_RPC_URL (RPC público propio), USDT_MIN_CONFIRMATIONS (def. 12).
+  "name": "cuban-royale-rooms",
+  "main": "src/index.js",
+  "compatibility_date": "2025-04-01",
+  "workers_dev": true,
+  "vars": {
+    // EJEMPLO: pon tu dirección pública BEP20 al desplegar.
+    "USDT_BEP20_ADDRESS": "0x0000000000000000000000000000000000000000"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ROOMS",
+        "class_name": "Room"
+      },
+      {
+        "name": "BANK",
+        "class_name": "Bank"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      // Backend SQLite: es el que entra en el plan gratis de Workers.
+      "new_sqlite_classes": ["Room"]
+    },
+    {
+      "tag": "v2",
+      // Cuentas, saldo de Coronas y órdenes USDT.
+      "new_sqlite_classes": ["Bank"]
+    }
+  ],
+  "triggers": {
+    // Vigilante de pagos USDT: revisa órdenes pendientes cada minuto.
+    "crons": ["* * * * *"]
+  },
+  "observability": {
+    "enabled": true
+  }
+}

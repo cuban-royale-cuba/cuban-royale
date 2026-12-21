@@ -1,0 +1,16 @@
+{
+  "description": "CUBAN ROYALE — salas con código + recargas USDT automáticas en Cloudflare Workers + Durable Objects (plan gratis, sin tarjeta).",
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "name": "cuban-royale-cloudflare-server",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "node test.mjs",
+    "test:payments": "node test-payments.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
