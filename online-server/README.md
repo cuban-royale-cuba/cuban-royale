@@ -65,7 +65,7 @@ Ejemplo mínimo en el navegador / APK (WebView):
 
 ```js
 const ws = new WebSocket('wss://tu-dominio.example');
-ws.onopen = () => ws.send(JSON.stringify({type:'create_room', name:'Rolexis', mode:'squad', map:'malecon'}));
+ws.onopen = () => ws.send(JSON.stringify({type:'create_room', name:'Jugador1', mode:'squad', map:'malecon'}));
 ws.onmessage = (e) => {
   const msg = JSON.parse(e.data);
   if (msg.type === 'room_created') console.log('Pasa este código:', msg.code);
